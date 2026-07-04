@@ -11,8 +11,35 @@ const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
 
-// Allow requests from your frontend
-app.use(cors());
+const allowedOrigins = [
+  "https://minutemind-frontend.vercel.app",
+  "https://*.vercel.app",
+  "http://localhost:5173",
+  "http://localhost:3000",
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+
+      const allowed = allowedOrigins.some((entry) => {
+        if (entry.startsWith("https://*.")) {
+          const suffix = entry.replace("https://*.", "");
+          return origin.endsWith(suffix);
+        }
+        return origin === entry;
+      });
+
+      if (allowed) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
 
 app.use(morgan("dev"));
 app.use(express.json());

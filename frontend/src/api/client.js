@@ -1,4 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_URL || "/api";
+import { resolveApiBase } from "./config";
+
+const API_BASE = resolveApiBase(import.meta.env);
 
 async function handleResponse(res) {
   const data = await res.json().catch(() => ({}));
