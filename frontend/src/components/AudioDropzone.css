@@ -1,0 +1,95 @@
+.audio-dropzone-wrap {
+  margin-bottom: 0.5rem;
+}
+
+.audio-dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  background: var(--bg-input);
+}
+
+.audio-dropzone:hover,
+.audio-dropzone--dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.audio-dropzone--has-file {
+  padding: 1.25rem 1.5rem;
+  border-style: solid;
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.audio-dropzone--error {
+  border-color: var(--danger);
+}
+
+.audio-dropzone-icon {
+  color: var(--text-dim);
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.audio-dropzone--dragging .audio-dropzone-icon,
+.audio-dropzone:hover .audio-dropzone-icon {
+  color: var(--accent);
+}
+
+.audio-dropzone-icon--file {
+  color: var(--success);
+  margin-bottom: 0;
+}
+
+.audio-dropzone-label {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.audio-dropzone-label span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.audio-dropzone-hint {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.audio-dropzone-file {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+}
+
+.audio-dropzone-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.audio-dropzone-filename {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.audio-dropzone-size {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.audio-dropzone-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
