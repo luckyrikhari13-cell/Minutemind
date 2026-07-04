@@ -1,6 +1,3 @@
-const chalk = require("chalk").default;
-const ora = require("ora").default;
-const boxen = require("boxen").default;
 const Table = require("cli-table3");
 const { transcribeAudio } = require("./whisperService");
 const { analyzeMeetingTranscript } = require("./analysisService");
@@ -15,33 +12,20 @@ async function processMeetingWorkflow({ file, recipients, meetingDate, participa
   }
 
   const startedAt = Date.now();
-  const steps = [
-    { label: "Uploading", message: "Uploading audio..." },
-    { label: "Transcribing", message: "Transcribing audio..." },
-    { label: "Analyzing", message: "Analyzing transcript..." },
-    { label: "Generating PDF", message: "Generating PDF report..." },
-    { label: "Sending Emails", message: "Sending emails..." },
-    { label: "Creating Calendar", message: "Creating calendar events..." },
-  ];
-
-  const spinner = ora({ text: steps[0].message, color: "cyan" }).start();
 
   try {
-    spinner.text = steps[0].message;
-    spinner.succeed(`${steps[0].label}...`);
-    console.log(chalk.green("✔ Uploaded"));
+    console.log("Uploading audio...");
+    console.log("Uploaded");
 
-    spinner.text = steps[1].message;
+    console.log("Transcribing audio...");
     const transcription = await transcribeAudio(file);
-    spinner.succeed(`${steps[1].label}...`);
-    console.log(chalk.green("✔ Done"));
+    console.log("Transcription done");
 
-    spinner.text = steps[2].message;
+    console.log("Analyzing transcript...");
     const analysis = await analyzeMeetingTranscript(transcription.transcript);
-    spinner.succeed(`${steps[2].label}...`);
-    console.log(chalk.green("✔ Done"));
+    console.log("Analysis done");
 
-    spinner.text = steps[3].message;
+    console.log("Generating PDF report...");
     const reportData = {
       meetingTitle: analysis.meetingTitle,
       meetingDate: meetingDate || new Date().toISOString().slice(0, 10),
@@ -60,10 +44,9 @@ async function processMeetingWorkflow({ file, recipients, meetingDate, participa
     if (analysis.deadline) deadlineSet.add(analysis.deadline);
     reportData.deadlines = [...deadlineSet];
     const pdfPath = await buildProfessionalPdf(reportData);
-    spinner.succeed(`${steps[3].label}...`);
-    console.log(chalk.green("✔ Done"));
+    console.log("PDF generated:", pdfPath);
 
-    spinner.text = steps[4].message;
+    console.log("Sending emails...");
     let emailResults = [];
     if (recipients && recipients.length > 0) {
       try {
@@ -77,10 +60,9 @@ async function processMeetingWorkflow({ file, recipients, meetingDate, participa
         emailResults = [{ success: false, error: error.message }];
       }
     }
-    spinner.succeed(`${steps[4].label}...`);
-    console.log(chalk.green("✔ Done"));
+    console.log("Emails done");
 
-    spinner.text = steps[5].message;
+    console.log("Creating calendar events...");
     const calendarEvents = [];
     for (const actionItem of actionItems) {
       const event = await createCalendarEvent({
@@ -94,11 +76,10 @@ async function processMeetingWorkflow({ file, recipients, meetingDate, participa
       });
       calendarEvents.push(event);
     }
-    spinner.succeed(`${steps[5].label}...`);
-    console.log(chalk.green("✔ Done"));
+    console.log("Calendar events done");
 
     const elapsedSeconds = ((Date.now() - startedAt) / 1000).toFixed(2);
-    const summaryTable = new Table({ head: [chalk.cyan("Item"), chalk.cyan("Value")] });
+    const summaryTable = new Table({ head: ["Item", "Value"] });
     summaryTable.push(
       ["Meeting Title", reportData.meetingTitle],
       ["Transcript", transcription.transcript.slice(0, 80) + (transcription.transcript.length > 80 ? "..." : "")],
@@ -109,7 +90,7 @@ async function processMeetingWorkflow({ file, recipients, meetingDate, participa
     );
 
     console.log("");
-    console.log(boxen(chalk.green("Workflow Finished"), { padding: 1, borderColor: "green" }));
+    console.log("=== Workflow Finished ===");
     console.log(summaryTable.toString());
 
     return {
@@ -122,7 +103,7 @@ async function processMeetingWorkflow({ file, recipients, meetingDate, participa
       totalTimeSeconds: elapsedSeconds,
     };
   } catch (error) {
-    spinner.fail("Workflow failed");
+    console.error("Workflow failed:", error.message);
     throw error;
   }
 }
