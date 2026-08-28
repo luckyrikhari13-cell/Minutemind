@@ -2,7 +2,7 @@
 
 Turn meeting recordings into action. Upload an audio file and MinuteMind transcribes it, summarizes the discussion, extracts action items, generates a PDF report, emails it to participants, and creates calendar events for follow-up tasks.
 
-**Live demo:** _add your Vercel URL here_
+**Live demo:** 
 
 ---
 
